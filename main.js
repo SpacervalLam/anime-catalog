@@ -4,7 +4,9 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none
 $('#search').insertAdjacentHTML('afterbegin',icon('search'))
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(a,t,c='',id='',label='')=>'<button type="button" class="'+c+'" data-a="'+a+'" data-id="'+esc(id)+'" title="'+label+'">'+t+'</button>'
-let data=[],slide=0,more=false,list=false
+let data=[],slide=0,more=false,list=false,sortMode='name'
+try{if(localStorage.getItem('sortMode')==='rating')sortMode='rating'}catch{}
+const byName=(a,b)=>String(a.title??'').localeCompare(String(b.title??''),'zh-CN',{numeric:true,sensitivity:'base'})
 const find=id=>data.find(x=>String(x.id)===String(id))
 const tags=x=>'<div class="tags">'+x.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
 const selectedTags=new Set()
@@ -27,10 +29,12 @@ function render(){
   button.setAttribute('aria-pressed',button.classList.contains('on'))
  }
  filters.querySelector('[data-a="more"]')?.setAttribute('aria-expanded',more)
- items=items.filter(x=>matchesSearch(x)&&active.every(t=>x.tags.includes(t)))
+ items=items.filter(x=>matchesSearch(x)&&active.every(t=>x.tags.includes(t))).sort((a,b)=>sortMode==='rating'?(score(b)-score(a))||byName(a,b):byName(a,b))
  $('h2').innerHTML='我的收藏 <small>'+items.length+'</small>'
+ $('#sorts').innerHTML=btn('sort','按名称',sortMode==='name'?'on':'','name','按名称排序')+btn('sort','按评分',sortMode==='rating'?'on':'','rating','按评分排序')
+ for(const button of $('#sorts').querySelectorAll('[data-a="sort"]'))button.setAttribute('aria-pressed',button.classList.contains('on'))
  $('#views').innerHTML=btn('view',icon('grid'),list?'':'on',0,'网格')+btn('view',icon('list'),list?'on':'',1,'列表')
- const key=JSON.stringify([list,items.map(i=>i.id)])
+ const key=JSON.stringify([list,sortMode,items.map(i=>i.id)])
  const changed=key!==$('#grid').dataset.key
  $('#grid').dataset.key=key
  $('#grid').className=list?'list':''
@@ -74,6 +78,10 @@ document.onclick=async e=>{
   if(!id)selectedTags.clear()
   else if(!selectedTags.delete(id))selectedTags.add(id)
   break
+ case 'sort':
+  sortMode=id==='rating'?'rating':'name'
+  try{localStorage.setItem('sortMode',sortMode)}catch{}
+  break
  case 'view':list=!!+id;break
  case 'slide':return changeSlide(+id,b.closest('.arrows')?(b===b.parentNode.firstChild?-1:1):Math.sign(+id-slide))
  case 'more':more=!more;break
@@ -89,7 +97,7 @@ fetch('./library.json').then(r=>r.json()).then(rows=>{data=rows;render()}).catch
 
 document.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const control=e.target.closest('#search,#views,.glass,.arrows button,.heart,.close')
+ const control=e.target.closest('#search,#sorts,#views,.glass,.arrows button,.heart,.close')
  if(control)control.style.setProperty('--light',(e.clientX-control.getBoundingClientRect().left)+'px')
 })
 

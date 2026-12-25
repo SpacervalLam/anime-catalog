@@ -4,7 +4,7 @@
 body{margin:0;font:14px system-ui,"Microsoft YaHei UI",sans-serif;color:var(--ink);min-height:100vh;background:#f6f6f9}
 button,input,select,textarea{font:inherit;color:inherit;border:none;background:none;outline-color:#b598f7}
 button,select{cursor:pointer}
-button,.bar,#search,#tools,#views,#filters,footer:not([hidden]),.row,.tags{display:flex;align-items:center;gap:9px}
+button,.bar,#search,#tools,#sorts,#views,#filters,footer:not([hidden]),.row,.tags{display:flex;align-items:center;gap:9px}
 button{border-radius:99px;height:40px;padding:0 17px;justify-content:center;font-weight:600;white-space:nowrap;transition:transform .32s var(--spring),background-color .22s,box-shadow .25s,color .2s}
 button:hover{background-color:#fff9;color:var(--accent)}
 button:active{transform:scale(.93)}
@@ -13,8 +13,8 @@ svg{height:19px;width:19px;flex:none;pointer-events:none}
 header{position:sticky;top:0;z-index:4;pointer-events:none}
 .bar{height:90px;gap:15px}
 .bar>*{pointer-events:auto}
-#search,#views,#filters button,article,footer,dialog,.glass,.arrows button,.heart,.close,.dots{background:var(--glass);border:var(--edge);box-shadow:var(--depth);backdrop-filter:blur(24px) saturate(165%)}
-#search,#views,footer,.dots{border-radius:99px}
+#search,#sorts,#views,#filters button,article,footer,dialog,.glass,.arrows button,.heart,.close,.dots{background:var(--glass);border:var(--edge);box-shadow:var(--depth);backdrop-filter:blur(24px) saturate(165%)}
+#search,#sorts,#views,footer,.dots{border-radius:99px}
 
 
 
@@ -51,9 +51,11 @@ h1,h3,#hero p,.body .row span{white-space:nowrap;overflow:hidden;text-overflow:e
 h2{margin:0 auto 0 0;font-size:24px;letter-spacing:.5px}
 h2 small{color:#636683;background:#fff9;font-size:13px;padding:3px 10px;border-radius:15px;vertical-align:middle}
 
-#views{padding:3px;gap:0;background:#ffffff60}
-#views button{color:#636985;width:40px;height:31px}
-#views .on{background:white;color:var(--accent);box-shadow:0 2px 6px #25274016}
+#sorts,#views{padding:3px;gap:0;background:#ffffff60}
+#sorts button,#views button{color:#636985;height:31px}
+#sorts button{padding:0 13px;font-size:13px}
+#views button{width:40px}
+#sorts .on,#views .on{background:white;color:var(--accent);box-shadow:0 2px 6px #25274016}
 #filters{align-items:flex-start;flex-wrap:nowrap;gap:12px;margin-bottom:22px}
 .filter-tags{display:flex;align-items:center;flex-wrap:wrap;gap:9px;flex:1;min-width:0}
 #filters button{height:35px;color:#525775;font-weight:500;padding:0 18px;background:#ffffff67;backdrop-filter:none}
@@ -146,6 +148,8 @@ output{background:#282a39;color:white;bottom:100px;border-radius:24px}
  .dots{left:18px;transform:none;bottom:17px}
  #add{padding:0 12px}
  #tools{gap:8px;margin-top:19px}
+ #sorts button{padding:0 10px;font-size:12px;height:29px}
+ #views button{width:34px;height:29px}
  #filters{gap:6px;flex-wrap:nowrap;padding:4px 0;margin-bottom:12px}
  .filter-tags{gap:6px;flex-wrap:nowrap;overflow-x:auto}
  #filters button{padding:0 13px}
@@ -182,7 +186,7 @@ article{background:white;box-shadow:0 3px 12px #1719350a;border:0;border-radius:
 #filters button:not(.on):hover{background:#dedee8}
 .dots{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
 .dots button{box-shadow:0 1px 4px #10152d55}
-#search,#views,footer,dialog,.glass,.arrows button,.heart,.close{
+#search,#sorts,#views,footer,dialog,.glass,.arrows button,.heart,.close{
  --tint:#ffffffa1;
  --shine:rgba(255,255,255,.82);
  background:radial-gradient(ellipse 60% 80% at var(--light,22%) 0%,var(--shine),transparent 80%),var(--tint);
@@ -202,7 +206,7 @@ article{background:white;box-shadow:0 3px 12px #1719350a;border:0;border-radius:
 .music-btn:hover{color:var(--accent)}
 dialog{--tint:#fafafcd9}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
- #search,#views,footer,dialog{background:white}
+ #search,#sorts,#views,footer,dialog{background:white}
  .glass,.arrows button,.heart,.close{background:#26293d;color:white}
  .liked{color:#ff88ae}
 }
